@@ -15,7 +15,7 @@
     "test:runtime": "tsx scripts/test-python-runtime.ts",
     "test:games": "tsx scripts/test-games.ts",
     "test:policy": "tsx scripts/test-result-policy.ts",
-    "test": "npm run validate && tsx scripts/test-java-progress.ts",
+    "test": "npm run validate && tsx scripts/test-java-progress.ts && tsx scripts/test-java-quizzes.ts",
     "test:dialogs": "tsx scripts/test-scroll-lock.ts",
     "test:content": "tsx scripts/test-java-content.ts",
     "test:storage": "tsx scripts/test-java-progress.ts",

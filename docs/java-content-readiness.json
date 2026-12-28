@@ -6,6 +6,9 @@
   "concept": 6,
   "tasks": 36,
   "cases": 129,
+  "quizzes": 12,
+  "quizQuestions": 72,
+  "quizExecutions": 24,
   "readiness": [
     {
       "module": "foundations",
@@ -14,7 +17,9 @@
       "code": 8,
       "concept": 4,
       "assessment": true,
-      "project": false
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 24
     },
     {
       "module": "teleop",
@@ -23,7 +28,9 @@
       "code": 10,
       "concept": 2,
       "assessment": true,
-      "project": false
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 24
     },
     {
       "module": "autonomous",
@@ -32,7 +39,9 @@
       "code": 12,
       "concept": 0,
       "assessment": true,
-      "project": true
+      "project": true,
+      "quizzes": 4,
+      "quizQuestions": 24
     }
   ]
 }

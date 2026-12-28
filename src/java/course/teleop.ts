@@ -1,3 +1,4 @@
+import quizzes from './quizzes/teleop';
 import type {JavaModule} from './types';
 import {methodTask,javaExample,prediction,choice} from './authoring';
 
@@ -68,4 +69,5 @@ const module:JavaModule={
    ]},
  ],
 };
+for (const lesson of module.lessons) lesson.quiz=quizzes[lesson.id];
 export default module;

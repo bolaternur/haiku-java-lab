@@ -47,6 +47,7 @@ export interface JavaLesson {
   minutes: number;
   steps: {id: string; title: string; goal: string; paragraphs: string[]; examples: JavaExample[]}[];
   exercises: JavaExercise[];
+  quiz?: JavaQuiz;
 }
 
 export interface JavaModule {
@@ -57,4 +58,23 @@ export interface JavaModule {
   prerequisites: string[];
   lessons: JavaLesson[];
   sources: string[];
+}
+export interface JavaQuizQuestion {
+  id:string;
+  skill:string;
+  prompt:string;
+  code?:string;
+  kind:'single'|'multiple';
+  options:{id:string;text:string}[];
+  correct:string[];
+  explanation:string;
+  reviewStep:string;
+  execution?:{body:string;expectedOutput:string};
+}
+export interface JavaQuiz {
+  id:string;
+  lessonId:string;
+  revision:number;
+  passCount:number;
+  questions:JavaQuizQuestion[];
 }

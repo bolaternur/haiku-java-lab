@@ -5,6 +5,7 @@ export const MODULES=[
     "title": "Java для первого робота",
     "subtitle": "Типы, условия, циклы и методы",
     "description": "Самостоятельно написать небольшую Java-функцию, проверить границы и объяснить её результат.",
+    "quizQuestions": 24,
     "lessons": [
       [
         "java-values",
@@ -29,6 +30,7 @@ export const MODULES=[
     "title": "Первый TeleOp",
     "subtitle": "От команды водителя к управлению механизмом",
     "description": "Разделить жизненный цикл OpMode, чтение gamepad, команду исполнительному устройству и наблюдение через telemetry.",
+    "quizQuestions": 24,
     "lessons": [
       [
         "teleop-lifecycle",
@@ -53,6 +55,7 @@ export const MODULES=[
     "title": "Первый autonomous",
     "subtitle": "Последовательность, которую можно остановить",
     "description": "Построить учебную автономную последовательность с состояниями, энкодером, датчиком и таймаутом. Проверить границы до переноса в FTC SDK.",
+    "quizQuestions": 24,
     "lessons": [
       [
         "auto-states",
