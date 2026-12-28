@@ -1,0 +1,210 @@
+{
+  "http": [
+    {
+      "url": "https://haikuftc.xyz/",
+      "status": 200,
+      "server": "GitHub.com",
+      "vercelId": "",
+      "vercelCache": "",
+      "observedAt": "2026-12-27T15:05:30.5409702Z"
+    },
+    {
+      "url": "https://haikustudy.vercel.app/",
+      "status": 200,
+      "server": "Vercel",
+      "vercelId": "fra1::f5q8l-1798383935263-e39be3ad4968",
+      "vercelCache": "HIT",
+      "observedAt": "2026-12-27T15:05:33.3465801Z"
+    },
+    {
+      "url": "https://poligon.haikuftc.xyz/",
+      "status": 200,
+      "server": "Vercel",
+      "vercelId": "fra1::lmzjj-1798383936883-b09f73add71e",
+      "vercelCache": "HIT",
+      "observedAt": "2026-12-27T15:05:35.1247305Z"
+    }
+  ],
+  "dns": {
+    "haikuftc.xyz NS": [
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "fortaleza.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "salvador.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "maceio.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "curitiba.ns.porkbun.com"
+      },
+      {
+        "Name": "maceio.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.11.180",
+        "NameHost": null
+      },
+      {
+        "Name": "maceio.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:bb4",
+        "NameHost": null
+      },
+      {
+        "Name": "curitiba.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "173.245.58.37",
+        "NameHost": null
+      },
+      {
+        "Name": "curitiba.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::adf5:3a25",
+        "NameHost": null
+      },
+      {
+        "Name": "salvador.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.10.150",
+        "NameHost": null
+      },
+      {
+        "Name": "salvador.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:a96",
+        "NameHost": null
+      },
+      {
+        "Name": "fortaleza.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.8.140",
+        "NameHost": null
+      },
+      {
+        "Name": "fortaleza.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:88c",
+        "NameHost": null
+      }
+    ],
+    "haikuftc.xyz A": [
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 1,
+        "IPAddress": "185.199.109.153",
+        "NameHost": null
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 1,
+        "IPAddress": "185.199.111.153",
+        "NameHost": null
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 1,
+        "IPAddress": "185.199.110.153",
+        "NameHost": null
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 1,
+        "IPAddress": "185.199.108.153",
+        "NameHost": null
+      }
+    ],
+    "poligon.haikuftc.xyz CNAME": [
+      {
+        "Name": "poligon.haikuftc.xyz",
+        "Type": 5,
+        "IPAddress": null,
+        "NameHost": "5e6e33cb55d3119a.vercel-dns-017.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "maceio.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "fortaleza.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "curitiba.ns.porkbun.com"
+      },
+      {
+        "Name": "haikuftc.xyz",
+        "Type": 2,
+        "IPAddress": null,
+        "NameHost": "salvador.ns.porkbun.com"
+      },
+      {
+        "Name": "maceio.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.11.180",
+        "NameHost": null
+      },
+      {
+        "Name": "maceio.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:bb4",
+        "NameHost": null
+      },
+      {
+        "Name": "curitiba.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "173.245.58.37",
+        "NameHost": null
+      },
+      {
+        "Name": "curitiba.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::adf5:3a25",
+        "NameHost": null
+      },
+      {
+        "Name": "salvador.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.10.150",
+        "NameHost": null
+      },
+      {
+        "Name": "salvador.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:a96",
+        "NameHost": null
+      },
+      {
+        "Name": "fortaleza.ns.porkbun.com",
+        "Type": 1,
+        "IPAddress": "162.159.8.140",
+        "NameHost": null
+      },
+      {
+        "Name": "fortaleza.ns.porkbun.com",
+        "Type": 28,
+        "IPAddress": "2400:cb00:2049:1::a29f:88c",
+        "NameHost": null
+      }
+    ]
+  }
+}

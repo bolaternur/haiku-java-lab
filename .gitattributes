@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.wasm -text
+*.bin -text
+*.woff2 -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.zip -text

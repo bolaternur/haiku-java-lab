@@ -1,0 +1,3 @@
+Haiku bird SVG: exact source paths supplied publicly by the team at https://haikuftc.xyz/ (header and hero), reused for the user's own team project. Fill colors resolve the source site's CSS variables; geometry is unchanged. Source retrieved 2026-12-27.
+Fonts: Montserrat, Onest, Geologica, Golos Text from fonts.googleapis.com / fonts.gstatic.com. SIL Open Font License 1.1 copies are alongside fonts in public/fonts/haiku. Official licence sources: https://github.com/google/fonts/tree/main/ofl/ (family folders).
+No generation, raster tracing, or redesign was applied to the supplied team symbol.

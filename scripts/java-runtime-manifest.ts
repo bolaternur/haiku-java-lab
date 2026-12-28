@@ -1,0 +1,3 @@
+import fs from 'node:fs';import crypto from 'node:crypto';
+const dir='public/java-runtime/teavm';const files=fs.readdirSync(dir).filter(f=>!f.startsWith('manifest')).map(file=>({file,bytes:fs.statSync(dir+'/'+file).size,sha256:crypto.createHash('sha256').update(fs.readFileSync(dir+'/'+file)).digest('hex')}));
+fs.writeFileSync(dir+'/manifest.json',JSON.stringify({provider:'TeaVM javac',upstream:'https://github.com/konsoletyper/teavm-javac',distribution:'https://teavm.org/playground/4/',execution:'Unmodified vendored browser compiler; application executes authored Java locally in a disposable Worker.',licenses:['LICENSE-TeaVM-Apache-2.0.txt','LICENSE-OpenJDK-GPL-2-with-Classpath.txt'],files},null,2));console.log('Runtime provenance manifest saved.');

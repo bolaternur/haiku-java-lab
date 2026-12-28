@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const data=new Map<string,string>();globalThis.localStorage={getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>{data.set(k,String(v));},removeItem:(k:string)=>{data.delete(k);},clear:()=>data.clear(),get length(){return data.size;},key:(i:number)=>[...data.keys()][i]??null};
+const {sanitize,saveDraft,readDraft,recordAttempt,updateProgress,STORAGE_KEY}=await import('../src/java/state');
+assert.equal(sanitize(null).version,1);assert.equal(Object.keys(sanitize({version:1,read:{bad:-1,'ok-step':3}}).read).length,1);
+saveDraft('first','first source');saveDraft('second','second source');assert.equal(readDraft('first','default'),'first source');assert.equal(readDraft('second','default'),'second source');
+const attempt={taskId:'test-task',lessonId:'test-lesson',moduleId:'test-module',title:'Test',passed:false,detail:'Compiler error',code:'invalid'};
+recordAttempt(attempt);let p=JSON.parse(data.get(STORAGE_KEY)!);assert(!p.solved['test-task']);assert.equal(p.attempts.length,1);
+recordAttempt({...attempt,passed:true});p=JSON.parse(data.get(STORAGE_KEY)!);assert.equal(p.solved['test-task'].independent,true);
+updateProgress(p=>({...p,solutions:{...p.solutions,'assisted-task':Date.now()}}));recordAttempt({...attempt,taskId:'assisted-task',passed:true});p=JSON.parse(data.get(STORAGE_KEY)!);assert.equal(p.solved['assisted-task'].independent,false);
+recordAttempt({...attempt,taskId:'test-task',passed:false});p=JSON.parse(data.get(STORAGE_KEY)!);assert.equal(p.solved['test-task'].independent,true);assert.equal(readDraft('first','default'),'first source');
+const savedSet=localStorage.setItem;localStorage.setItem=()=>{throw new Error('Quota exceeded');};assert.equal(updateProgress(p=>p),false);assert.equal(saveDraft('third','source'),false);localStorage.setItem=savedSet;
+console.log('PASS: invalid progress, isolated drafts, failed attempt, independent/assisted distinction, retained success, quota failure.');

@@ -1,0 +1,38 @@
+{
+  "modules": 3,
+  "lessons": 12,
+  "examples": 24,
+  "code": 30,
+  "concept": 6,
+  "tasks": 36,
+  "cases": 129,
+  "readiness": [
+    {
+      "module": "foundations",
+      "lessons": 4,
+      "examples": 8,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false
+    },
+    {
+      "module": "teleop",
+      "lessons": 4,
+      "examples": 8,
+      "code": 10,
+      "concept": 2,
+      "assessment": true,
+      "project": false
+    },
+    {
+      "module": "autonomous",
+      "lessons": 4,
+      "examples": 8,
+      "code": 12,
+      "concept": 0,
+      "assessment": true,
+      "project": true
+    }
+  ]
+}

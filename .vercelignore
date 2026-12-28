@@ -1,0 +1,9 @@
+api/
+server.ts
+video-production/
+work/
+.playwright-cli/
+node_modules/
+dist/
+.git/
+.env*
