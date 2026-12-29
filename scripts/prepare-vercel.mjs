@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dist=path.join(root,'dist');const output=path.resolve(root,'.vercel','output');
+if(output!==path.join(root,'.vercel','output')||!output.startsWith(root+path.sep))throw new Error('Unsafe output path');
+if(!fs.existsSync(path.join(dist,'index.html')))throw new Error('Build the site first: npm run build');
+console.log('Preparing '+output);
+fs.rmSync(output,{recursive:true,force:true});
+fs.mkdirSync(path.join(output,'static'),{recursive:true});
+fs.cpSync(dist,path.join(output,'static'),{recursive:true});
+const config={version:3,routes:[{src:'/(.*)',headers:{'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'},continue:true},{src:'/java-runtime/(.*)',headers:{'Cache-Control':'public, max-age=86400'},continue:true},{handle:'filesystem'},{src:'/[^.]*',dest:'/index.html'}]};
+fs.writeFileSync(path.join(output,'config.json'),JSON.stringify(config,null,2)+'\n');
+const files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else files.push(p);}}walk(path.join(output,'static'));
+if(!fs.existsSync(path.join(output,'static','java-runtime','teavm','compiler.wasm')))throw new Error('Java compiler missing');
+console.log('Static deployment ready: '+files.length+' files; '+files.reduce((n,p)=>n+fs.statSync(p).size,0)+' bytes. No server functions or credentials included.');
