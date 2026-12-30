@@ -4,7 +4,10 @@ export interface JavaCase {
   description: string;
   /** An authored expression that invokes the learner's public static Solution method. */
   expression: string;
+  setup?: string;
   expectedOutput: string;
+  /** Optional relative/absolute tolerance for scalar numeric results only. */
+  tolerance?: number;
   stdin?: string[];
 }
 
@@ -40,7 +43,7 @@ export type JavaWorkerResponse = { type: 'phase'; phase: JavaPhase } | { type: '
 export const JAVA_ENVIRONMENT = {
   name: 'OpenJDK javac + TeaVM',
   execution: 'WebAssembly в отдельном Worker',
-  language: 'Основы Java; учебные примеры совместимы с синтаксисом Java 8.',
+  language: 'Учебные примеры совместимы с синтаксисом Java 8; это не весь JDK.',
   limits: 'Не Android и не FTC SDK. Файлы, сеть, потоки, reflection и внешние библиотеки не входят в учебную среду.',
   source: 'https://github.com/konsoletyper/teavm-javac',
 } as const;

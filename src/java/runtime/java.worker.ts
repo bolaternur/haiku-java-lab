@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { createDriver, normalizeOutput } from './source';
+import { createDriver, normalizeOutput, outputsMatch } from './source';
 import type { JavaRunResult, JavaWorkerRequest, JavaWorkerResponse } from './protocol';
 
 interface CompilerDiagnostic { severity: string; fileName?: string; lineNumber?: number; columnNumber?: number; message: string }
@@ -85,7 +85,7 @@ scope.onmessage = async ({ data }: MessageEvent<JavaWorkerRequest>) => {
       if (stderr) executionError ||= stderr;
       if (tests.length) {
         const test = tests[index];
-        const passed = !executionError && normalizeOutput(stdout) === normalizeOutput(test.expectedOutput);
+        const passed = !executionError && outputsMatch(stdout,test.expectedOutput,test.tolerance);
         results.push({ id: test.id, passed, actualOutput: stdout, expectedOutput: test.expectedOutput, message: executionError || (passed ? 'Проверка пройдена.' : 'Результат отличается. Ожидалось: ' + JSON.stringify(test.expectedOutput) + '; получено: ' + JSON.stringify(normalizeOutput(stdout))) });
       } else {
         output = stdout;

@@ -20,7 +20,7 @@ export function inputSetup(stdin: string[] = []): string {
 export function createDriver(tests: JavaCase[], stdin: string[] = []): string {
   const body = tests.length
     ? 'switch (Integer.parseInt(args[0])) {\n' + tests.map((test, index) =>
-      'case ' + index + ': {\nSystem.out.println(' + test.expression + ');\nbreak;\n}'
+      'case ' + index + ': {\n' + (test.setup || '') + '\nSystem.out.println(' + test.expression + ');\nbreak;\n}'
     ).join('\n') + '\ndefault: throw new IllegalArgumentException("Unknown exercise case");\n}'
     : 'Main.main(new String[0]);';
   return 'public final class HaikuRunner {\npublic static void main(String[] args) throws Exception {\n' + body + '\n}\n}\n';
@@ -29,4 +29,13 @@ export function createDriver(tests: JavaCase[], stdin: string[] = []): string {
 /** Ignore one terminal print newline; preserve spaces and meaningful extra blank lines. */
 export function normalizeOutput(value: string): string {
   return value.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+}
+
+/** A tolerance never turns an empty or multi-line output into a numeric answer. */
+export function outputsMatch(actual:string,expected:string,tolerance?:number):boolean {
+ const a=normalizeOutput(actual),e=normalizeOutput(expected);
+ if(a===e)return true;
+ if(tolerance===undefined||!Number.isFinite(tolerance)||tolerance<0)return false;
+ const numeric=(s:string)=>s.trim()===s&&/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(Number(s));
+ return numeric(a)&&numeric(e)&&Math.abs(Number(a)-Number(e))<=tolerance*Math.max(1,Math.abs(Number(e)));
 }

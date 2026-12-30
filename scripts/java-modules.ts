@@ -1,0 +1,12 @@
+import functional from '../src/java/course/java-functional';
+import control from '../src/java/course/ftc-control';
+import design from '../src/java/course/java-design';
+import reliability from '../src/java/course/java-reliability';
+import collections from '../src/java/course/collections';
+import objects from '../src/java/course/objects';
+import foundations from '../src/java/course/foundations';
+import arrays from '../src/java/course/arrays';
+import strings from '../src/java/course/strings';
+import teleop from '../src/java/course/teleop';
+import autonomous from '../src/java/course/autonomous';
+export const modules=[foundations,strings,arrays,collections,objects,design,reliability,functional,teleop,autonomous,control];

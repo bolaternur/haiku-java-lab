@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import foundations from '../src/java/course/foundations';import teleop from '../src/java/course/teleop';import autonomous from '../src/java/course/autonomous';
+import foundations from '../src/java/course/foundations';import {modules} from './java-modules';
 import {isCorrect,scoreQuiz,quizResultKey} from '../src/java/quiz';
 const data=new Map<string,string>();globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>{data.set(k,String(v));},removeItem:k=>{data.delete(k);},clear:()=>data.clear(),get length(){return data.size;},key:i=>[...data.keys()][i]??null};
 const {startQuiz,chooseQuizAnswer,checkQuizAnswer,moveQuiz,sanitize,STORAGE_KEY,updateProgress,quizResult}=await import('../src/java/state');
 const state=()=>JSON.parse(data.get(STORAGE_KEY)!);
 let questionChecks=0;
-for(const m of [foundations,teleop,autonomous])for(const l of m.lessons)for(const q of l.quiz!.questions){assert(isCorrect(q,q.correct));assert(isCorrect(q,[...q.correct].reverse()));assert(!isCorrect(q,[]));assert(!isCorrect(q,q.options.map(o=>o.id)));assert(!isCorrect(q,[q.correct[0],q.correct[0]]));for(const wrong of q.options.filter(o=>!q.correct.includes(o.id)))assert(!isCorrect(q,[wrong.id]));questionChecks++;}
+for(const m of modules)for(const l of m.lessons)for(const q of l.quiz!.questions){assert(isCorrect(q,q.correct));assert(isCorrect(q,[...q.correct].reverse()));assert(!isCorrect(q,[]));assert(!isCorrect(q,q.options.map(o=>o.id)));assert(!isCorrect(q,[q.correct[0],q.correct[0]]));for(const wrong of q.options.filter(o=>!q.correct.includes(o.id)))assert(!isCorrect(q,[wrong.id]));questionChecks++;}
 const quiz=foundations.lessons[0].quiz!;
 const legacy={version:1,read:{'old-step':1},solved:{'old-task':{at:1,independent:true}},solutions:{},bookmarks:[],attempts:[]};assert.equal(sanitize(legacy).solved['old-task'].independent,true);assert.deepEqual(sanitize(legacy).quizAttempts,[]);
 updateProgress(()=>sanitize(legacy));startQuiz(quiz);checkQuizAnswer(quiz,'foundations');assert.equal(state().quizSessions[quiz.id].checked.length,0,'empty cannot submit');

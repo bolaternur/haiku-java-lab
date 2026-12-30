@@ -4,4 +4,4 @@ export function question(id:string,skill:string,prompt:string,options:string[],c
  const letters=['a','b','c','d'];
  return {id,skill,prompt,options:options.map((text,i)=>({id:letters[i],text})),correct:correct.map(i=>letters[i]),kind:correct.length>1?'multiple':'single',explanation,reviewStep,code,execution:expectedOutput===undefined?undefined:{body:code!,expectedOutput}};
 }
-export const quiz=(lessonId:string,questions:JavaQuizQuestion[]):JavaQuiz=>({id:lessonId+'-quiz',lessonId,revision:1,passCount:5,questions});
+export const quiz=(lessonId:string,questions:JavaQuizQuestion[]):JavaQuiz=>({id:lessonId+'-quiz',lessonId,revision:1,passCount:Math.ceil(questions.length*0.8),questions});

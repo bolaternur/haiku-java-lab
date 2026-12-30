@@ -1,14 +1,14 @@
 {
-  "modules": 3,
-  "lessons": 12,
-  "examples": 24,
-  "code": 30,
-  "concept": 6,
-  "tasks": 36,
-  "cases": 129,
-  "quizzes": 12,
-  "quizQuestions": 72,
-  "quizExecutions": 24,
+  "modules": 11,
+  "lessons": 44,
+  "examples": 152,
+  "code": 94,
+  "concept": 38,
+  "tasks": 132,
+  "cases": 389,
+  "quizzes": 44,
+  "quizQuestions": 200,
+  "quizExecutions": 41,
   "readiness": [
     {
       "module": "foundations",
@@ -20,6 +20,83 @@
       "project": false,
       "quizzes": 4,
       "quizQuestions": 24
+    },
+    {
+      "module": "strings",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": false,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "arrays",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "collections",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "objects",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": false,
+      "project": true,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "java-design",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "java-reliability",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
+    },
+    {
+      "module": "java-functional",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": true,
+      "project": false,
+      "quizzes": 4,
+      "quizQuestions": 16
     },
     {
       "module": "teleop",
@@ -42,6 +119,17 @@
       "project": true,
       "quizzes": 4,
       "quizQuestions": 24
+    },
+    {
+      "module": "ftc-control",
+      "lessons": 4,
+      "examples": 16,
+      "code": 8,
+      "concept": 4,
+      "assessment": false,
+      "project": true,
+      "quizzes": 4,
+      "quizQuestions": 16
     }
   ]
 }

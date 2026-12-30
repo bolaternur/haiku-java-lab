@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {outputsMatch,createDriver} from '../src/java/runtime/source';
+assert(outputsMatch('0.30000000000000004\n','0.3',1e-9));
+assert(outputsMatch('-0.0\n','0.0',1e-9));
+for(const text of ['', '\n', '0.3\n\n', '0.3\n0.3\n', ' 0.3', 'NaN','Infinity','true'])assert(!outputsMatch(text,'0.3',1e-9),text);
+assert(!outputsMatch('0.31','0.3',1e-9));assert(!outputsMatch('0.30000000000000004','0.3'));
+assert(!outputsMatch('1','2',-1));
+const driver=createDriver([{id:'instance',description:'instance state',setup:'Solution a=new Solution(3);a.add(2);',expression:'a.value()',expectedOutput:'5'}]);
+assert(driver.includes('a.add(2);'));assert(driver.includes('System.out.println(a.value())'));assert(!driver.includes('println(5)'));
+console.log('PASS: numeric tolerance accepts roundoff and signed zero, rejects blank/extra output and wrong values; class driver invokes actual learner instance.');

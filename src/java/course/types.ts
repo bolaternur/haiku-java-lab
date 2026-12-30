@@ -3,7 +3,11 @@ export interface JavaCase {
   description: string;
   /** Authored invocation of the learner's method; the driver prints its actual result. */
   expression: string;
+  /** Authored object construction and calls, never an expected answer. */
+  setup?: string;
   expectedOutput: string;
+  /** Optional relative/absolute tolerance for scalar numeric results only. */
+  tolerance?: number;
   stdin?: string[];
 }
 
@@ -52,6 +56,8 @@ export interface JavaLesson {
 }
 
 export interface JavaModule {
+  track?: 'java' | 'advanced' | 'ftc';
+  level?: 'intro' | 'practice' | 'advanced';
   id: string;
   title: string;
   subtitle: string;

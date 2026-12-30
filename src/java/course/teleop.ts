@@ -3,11 +3,11 @@ import type {JavaModule} from './types';
 import {methodTask,javaExample,prediction,choice} from './authoring';
 
 const module:JavaModule={
- id:'teleop',title:'Первый TeleOp',subtitle:'От команды водителя к управлению механизмом',
- goal:'Разделить жизненный цикл OpMode, чтение gamepad, команду исполнительному устройству и наблюдение через telemetry.',prerequisites:['foundations'],
+ id:'teleop',track:'ftc',level:'intro',title:'Первый TeleOp',subtitle:'От команды водителя к управлению механизмом',
+ goal:'Разделить жизненный цикл OpMode, чтение gamepad, команду исполнительному устройству и наблюдение через telemetry.',prerequisites:['objects'],
  sources:['https://ftc-docs.firstinspires.org/en/latest/programming_resources/tutorial_specific/onbot_java/creating_op_modes/Creating-and-Running-an-Op-Mode-(OnBot-Java).html','https://github.com/FIRST-Tech-Challenge/FtcRobotController/tree/master/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples','https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#equals-java.lang.Object-'],
  lessons:[
-  {id:'teleop-lifecycle',title:'Init, Start, Loop и Stop',goal:'Разрешать движение только после Start и при отсутствии Stop.',prerequisites:['java-methods'],role:'lesson',minutes:25,
+  {id:'teleop-lifecycle',title:'Init, Start, Loop и Stop',goal:'Разрешать движение только после Start и при отсутствии Stop.',prerequisites:['java-methods','objects-model'],role:'lesson',minutes:25,
    steps:[
     {id:'teleop-lifecycle-model',title:'Сначала фаза, потом действие',goal:'Отделить подготовку от разрешения движения.',paragraphs:[
      'TeleOp — программа для управления роботом водителем. FTC SDK предоставляет жизненный цикл OpMode. В LinearOpMode ты переопределяешь runOpMode(): находишь устройства, задаёшь начальные настройки, сообщаешь готовность, вызываешь waitForStart(), а после Start повторяешь управление, пока opModeIsActive(). Stop должен завершать управление, а не ждать, пока закончится длинный произвольный цикл.',

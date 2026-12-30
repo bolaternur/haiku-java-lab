@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://haiku-java-lab.vercel.app/sitemap.xml
