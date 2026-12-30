@@ -36,6 +36,7 @@ export interface JavaExample {
   output: string;
   explanation: string;
   environment?: 'java' | 'ftc-sdk';
+  download?: {url:string;filename:string};
 }
 
 export interface JavaLesson {

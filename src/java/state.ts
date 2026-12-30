@@ -1,10 +1,10 @@
 import type {JavaQuiz} from './course/types';
-import {newQuizSession,scoreQuiz,compatibleSession,type QuizSession,type QuizAttempt} from './quiz';
+import {newQuizSession,scoreQuiz,compatibleSession,retainQuizResult,quizResultKey,type QuizResult,type QuizSession,type QuizAttempt} from './quiz';
 import {useSyncExternalStore} from 'react';
 export const STORAGE_KEY='haiku:java:progress:v1';
 export interface Attempt{id:string;taskId:string;lessonId:string;moduleId:string;title:string;at:number;passed:boolean;assisted:boolean;detail:string;code?:string}
-export interface Progress{version:1;quizSessions:Record<string,QuizSession>;quizAttempts:QuizAttempt[];read:Record<string,number>;solved:Record<string,{at:number;independent:boolean}>;solutions:Record<string,number>;bookmarks:string[];attempts:Attempt[];location?:{moduleId:string;lessonId:string;item?:string;isTask:boolean;isQuiz?:boolean;title:string};}
-export const emptyProgress=():Progress=>({version:1,quizSessions:{},quizAttempts:[],read:{},solved:{},solutions:{},bookmarks:[],attempts:[]});
+export interface Progress{version:1;quizResults:Record<string,QuizResult>;quizSessions:Record<string,QuizSession>;quizAttempts:QuizAttempt[];read:Record<string,number>;solved:Record<string,{at:number;independent:boolean}>;solutions:Record<string,number>;bookmarks:string[];attempts:Attempt[];location?:{moduleId:string;lessonId:string;item?:string;isTask:boolean;isQuiz?:boolean;title:string};}
+export const emptyProgress=():Progress=>({version:1,quizResults:{},quizSessions:{},quizAttempts:[],read:{},solved:{},solutions:{},bookmarks:[],attempts:[]});
 export function sanitize(value:unknown):Progress{
  const p=emptyProgress();if(!value||typeof value!=='object'||(value as Progress).version!==1)return p;const v=value as Progress;
  const time=(n:unknown)=>typeof n==='number'&&Number.isFinite(n)&&n>0&&n<8640000000000000;
@@ -16,7 +16,18 @@ export function sanitize(value:unknown):Progress{
   const answers=Object.fromEntries(Object.entries(raw.answers).filter(([qid,a])=>idOK(qid)&&Array.isArray(a)&&a.length<=8&&a.every(idOK)));
   p.quizSessions[id]={id:raw.id.slice(0,100),revision:raw.revision,index:raw.index,finished:raw.finished,checked:[...new Set(raw.checked.filter(idOK))].slice(0,30),answers};
  }
- p.quizAttempts=Array.isArray(v.quizAttempts)?v.quizAttempts.filter(a=>a&&typeof a.id==='string'&&idOK(a.quizId)&&idOK(a.moduleId)&&idOK(a.lessonId)&&time(a.at)&&Number.isInteger(a.correct)&&Number.isInteger(a.total)&&a.total>0&&a.correct>=0&&a.correct<=a.total&&Number.isInteger(a.revision)&&typeof a.passed==='boolean').slice(-100):[];
+ const validAttempt=(a:QuizAttempt)=>a&&typeof a.id==='string'&&idOK(a.quizId)&&idOK(a.moduleId)&&idOK(a.lessonId)&&time(a.at)&&Number.isInteger(a.correct)&&Number.isInteger(a.total)&&a.total>0&&a.correct>=0&&a.correct<=a.total&&Number.isInteger(a.revision)&&typeof a.passed==='boolean';
+ const history=Array.isArray(v.quizAttempts)?v.quizAttempts.filter(validAttempt):[];
+ if(v.quizResults&&typeof v.quizResults==='object')for(const [key,r] of Object.entries(v.quizResults)){
+  if(!r||!validAttempt(r.last)||!validAttempt(r.best)||!Number.isSafeInteger(r.count)||r.count<1)continue;
+  if(key!==quizResultKey(r.last.quizId,r.last.revision)||key!==quizResultKey(r.best.quizId,r.best.revision)||r.last.moduleId!==r.best.moduleId||r.last.lessonId!==r.best.lessonId||r.last.total!==r.best.total||r.best.correct<r.last.correct)continue;
+  p.quizResults[key]={last:r.last,best:r.best,count:r.count};
+ }
+ // Older storage has only a journal. Migrate before trimming, and do not count
+ // the same journal again when an already migrated record is reloaded.
+ const existing=new Set(Object.keys(p.quizResults));
+ for(const attempt of history)if(!existing.has(quizResultKey(attempt.quizId,attempt.revision)))p.quizResults=retainQuizResult(p.quizResults,attempt);
+ p.quizAttempts=history.slice(-100);
 
  p.solved=Object.fromEntries(Object.entries(v.solved&&typeof v.solved==='object'?v.solved:{}).filter(([id,r])=>/^[a-z][a-z0-9-]+$/.test(id)&&r&&time(r.at)&&typeof r.independent==='boolean'));
  p.bookmarks=Array.isArray(v.bookmarks)?[...new Set(v.bookmarks.filter(x=>typeof x==='string'&&x.startsWith('/learn/')))]:[];
@@ -51,6 +62,8 @@ export function checkQuizAnswer(quiz:JavaQuiz,moduleId:string){updateProgress(p=
  const s=p.quizSessions[quiz.id];if(!s||s.finished)return p;const question=quiz.questions[s.index];
  if(!question||s.checked.includes(question.id)||!s.answers[question.id]?.length)return p;
  const next={...s,checked:[...s.checked,question.id],finished:s.checked.length+1===quiz.questions.length};
- const attempts=next.finished&&!p.quizAttempts.some(a=>a.id===next.id)?[...p.quizAttempts,{id:next.id,quizId:quiz.id,moduleId,lessonId:quiz.lessonId,at:Date.now(),revision:quiz.revision,...scoreQuiz(quiz,next)}].slice(-100):p.quizAttempts;
- return{...p,quizSessions:{...p.quizSessions,[quiz.id]:next},quizAttempts:attempts};
+ const attempt:QuizAttempt|undefined=next.finished?{id:next.id,quizId:quiz.id,moduleId,lessonId:quiz.lessonId,at:Date.now(),revision:quiz.revision,...scoreQuiz(quiz,next)}:undefined;
+ return{...p,quizSessions:{...p.quizSessions,[quiz.id]:next},quizAttempts:attempt?[...p.quizAttempts,attempt].slice(-100):p.quizAttempts,quizResults:attempt?retainQuizResult(p.quizResults,attempt):p.quizResults};
 });}
+
+export const quizResult=(p:Progress,quiz:JavaQuiz|undefined)=>quiz?p.quizResults[quizResultKey(quiz.id,quiz.revision)]:undefined;
